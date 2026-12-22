@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Dhatu-Setu 2047</title>
+<meta name="claude:search" content="Project Dhatu-Setu 2047 is a simulated dashboard about recovering rare earths from mine waste and fly ash in Eastern India. Users pick a site, move a daily waste slider and see recovery, community dividend and impact figures in a white and emerald layout.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:Archivo,system-ui,sans-serif;background:#f4f8f7;color:#10253a}
+.card{background:#ffffff;border:1px solid #d5e3df;border-radius:12px;padding:1rem}
+.mut{color:#506478}.big{font-size:1.6rem;font-weight:800;color:#047857;font-variant-numeric:tabular-nums}
+.btn{border:1px solid #b7ccc6;border-radius:8px;padding:.5rem .8rem;font-size:.875rem}
+.on{background:#047857;color:#ffffff;border-color:#047857;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffc857;outline-offset:2px}
+.belt{height:28px;border-radius:6px;background:repeating-linear-gradient(90deg,#d5e3df 0 18px,#e8f0ee 18px 36px);animation:move 1s linear infinite;position:relative;overflow:hidden}
+.ore{position:absolute;top:8px;width:12px;height:12px;border-radius:3px;background:#ffc857;animation:ride 4s linear infinite}
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#047857;animation:pulse 1.4s infinite}
+.bar{height:10px;background:#f4f8f7;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#047857;transition:width .3s}
+@keyframes move{to{background-position:36px 0}}
+@keyframes ride{from{left:-5%}to{left:105%}}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="max-w-5xl mx-auto px-4 pb-10">
+
+<header class="py-6 border-b border-slate-200">
+  <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">Project Dhatu-Setu 2047<br><span class="text-lg sm:text-2xl font-semibold">Eastern India Rare Earth &amp; Circular Mining Digital Twin</span></h1>
+  <p class="mut mt-2">AI Sorting • Bio-Leaching • Direct Mine Dividend for Eastern India</p>
+  <p class="mt-3 flex flex-wrap gap-2 text-sm"><span class="btn on">Presented by Jharkhand Team | VBYLD 2027</span><span class="btn">Prototype with simulated data</span></p>
+</header>
+
+<nav class="sticky top-0 z-10 py-3 flex gap-2 overflow-x-auto whitespace-nowrap" style="background:#f4f8f7" id="nav">
+  <button class="btn on" data-t="atlas">Atlas</button><button class="btn" data-t="sim">Simulator</button><button class="btn" data-t="ledger">Mine Dividend</button><button class="btn" data-t="impact">National Impact</button>
+</nav>
+
+<main>
+<section id="atlas">
+  <h2 class="text-xl font-bold my-3">Mine Waste &amp; Rare Earth Atlas</h2>
+  <label class="mut text-sm">State
+    <select id="state" class="btn ml-2" style="background:#ffffff;color:#10253a"><option>All states</option><option>Jharkhand</option><option>Odisha</option><option>Chhattisgarh</option><option>West Bengal</option></select></label>
+  <div class="grid md:grid-cols-2 gap-4 mt-3">
+    <div id="sites" class="grid gap-2 content-start"></div>
+    <div class="card" aria-live="polite">
+      <p><span class="pulse"></span> <span class="mut text-sm">Live Site Telemetry (simulated)</span></p>
+      <h3 id="sName" class="text-xl font-bold mt-2"></h3><p id="sType" class="mut text-sm"></p>
+      <p class="mt-4 mut">Available overburden / fly ash</p><p class="big" id="sStock"></p>
+      <p class="mt-3 mut">Total rare earth concentration</p><p class="big" id="sPpm"></p><p class="mut text-sm" id="sNd"></p>
+      <p class="mt-3 mut">Estimated import substitution value</p><p class="big" id="sVal"></p>
+      <button id="go" class="btn on mt-4 w-full">Simulate this site</button>
+    </div>
+  </div>
+</section>
+
+<section id="sim" hidden>
+  <h2 class="text-xl font-bold mt-3">AI Sorting &amp; Bio-Leaching Simulator</h2>
+  <p class="mut text-sm mb-3">Feedstock: <b id="feed"></b>. Target scenario, not yet validated.</p>
+  <div class="card">
+    <label for="load" class="flex justify-between gap-2"><span>Daily waste input</span><b class="big" id="loadV"></b></label>
+    <input id="load" type="range" min="100" max="5000" step="50" value="1000" class="w-full accent-emerald-700 h-8">
+    <div class="belt mt-3" aria-hidden="true"><span class="ore"></span><span class="ore" style="animation-delay:1.3s"></span><span class="ore" style="animation-delay:2.6s"></span></div>
+    <p class="text-sm mt-2"><span class="pulse"></span> Conveyor and reactor running <span class="mut">(animation)</span></p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-4 mt-4">
+    <div class="card"><h3 class="font-bold">AI camera sorting</h3><p class="big" id="hg"></p><p class="mut text-sm">Top 25% high-grade REE soil</p><div class="bar my-2"><i id="b1"></i></div><p class="text-sm">40% Processing Cost Saved (target, to be validated)</p></div>
+    <div class="card"><h3 class="font-bold">Bio-leaching reactor</h3><p class="big" id="reo"></p><p class="mut text-sm">Rare earth oxides per day of feed, <i>Gluconobacter oxydans</i>, 5–7 day cycle</p><div class="bar my-2"><i id="b2"></i></div><p class="text-sm">Zero Toxic Acid Used (bio-produced gluconic acid)</p></div>
+    <div class="card"><h3 class="font-bold">Circular by-products</h3><p class="big" id="sand"></p><p class="mut text-sm"><span id="sandL"></span></p><p class="big" id="brick"></p><p class="mut text-sm"><span id="brickL"></span></p><div class="bar my-2"><i id="b3"></i></div></div>
+  </div>
+  <div class="card mt-4 grid grid-cols-3 gap-2 text-sm"><div>Revenue/day<p class="font-bold text-lg" id="rev"></p></div><div>Cost/day<p class="font-bold text-lg" id="cost"></p></div><div>Net profit/day<p class="font-bold text-lg" id="net"></p></div></div>
+  
+</section>
+
+<section id="ledger" hidden>
+  <h2 class="text-xl font-bold my-3">Direct Mine Dividend Ledger</h2>
+  <div class="card"><p class="mut">Direct SHG &amp; Family Dividend (₹), 10% of daily net profit</p><p class="big" id="div" style="font-size:2.4rem"></p><p class="text-sm mut" id="divNote"></p></div>
+  <div class="card mt-4 overflow-x-auto"><p class="text-sm mut mb-2">Sample transactions. SHG names are fictional and no money has moved.</p>
+    <table class="w-full text-sm whitespace-nowrap text-left"><thead class="mut"><tr><th class="p-2">Transaction ID</th><th class="p-2">Mining cluster</th><th class="p-2">Women SHG</th><th class="p-2">Amount</th><th class="p-2">Status (demo)</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="impact" hidden>
+  <h2 class="text-xl font-bold my-3">National Impact &amp; ROI</h2>
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div class="card"><p class="mut">China import reduction</p><p class="big" id="imp"></p><p class="text-sm mut">Scenario: 20 plants at your load, against an assumed 4,000 t/year demand. Mixed oxide, before separation.</p></div>
+    <div class="card"><p class="mut">Payback period</p><p class="big" id="pay"></p><p class="text-sm mut">Assumes ₹18 crore for a 1,000 t/day plant. Before tax and interest.</p></div>
+    <div class="card"><p class="mut">River sand saved per year</p><p class="big" id="river"></p><p class="mut mt-2">CO₂ avoided per year</p><p class="big" id="co2"></p><p class="text-sm mut">Assumes 0.2 kg CO₂ per fired brick replaced.</p></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const n=(v,d=0)=>v.toLocaleString('en-IN',{maximumFractionDigits:d});
+const rs=v=>(v<0?'−₹':'₹')+n(Math.abs(Math.round(v)));
+// state, name, type, stock (t), total REE ppm, Nd+Ce ppm
+const S=[
+['Jharkhand','Jharia Coalfield','Coal overburden',12000000,520,260],
+['Jharkhand','Bokaro Thermal Ash Pond','Fly ash pond',8500000,480,240],
+['Jharkhand','Saraikela Belt','Mine waste belt',3200000,850,500],
+['Odisha','Talcher Coalfield','Coal overburden',15000000,430,210],
+['Odisha','Angul Ash Zone','Fly ash',11000000,460,230],
+['Chhattisgarh','Korba Overburden Dump','Overburden dump',18000000,390,190],
+['West Bengal','Raniganj Coalfield','Coal overburden',9000000,410,200]];
+let sel=0,sc='target';
+const P={target:{price:2500,rec:60,bp:6,cx:18,leach:800,sp:300,note:'Target case: goals the project must still prove in pilot trials.'},
+base:{price:2000,rec:30,bp:6,cx:27,leach:1500,sp:400,note:'Conservative case: lower recovery and price, higher costs.'}};
+const V={price:2500,rec:60,bp:6,cx:18}, v=id=>V[id], ash=s=>/ash/i.test(s[2]);
+function calc(T,s){
+  const p=P[sc], reo=T*.5*(s[4]/1000)*1.17*v('rec')/100, rest=T*.75;
+  const sand=ash(s)?0:rest*.6, bricks=ash(s)?Math.min(rest*.3*400,20000):0, sold=ash(s)?rest-bricks*.0025:0;
+  const other=sand*700+bricks*v('bp')+sold*150, rev=reo*v('price')+other;
+  const cost=T*200+T*.25*p.leach+60000+sand*p.sp+bricks*4.5, net=rev-cost;
+  return{reo,sand,bricks,rev,cost,net,div:Math.max(0,net*.1),be:Math.max(0,(cost-other)/reo)};
+}
+function list(){
+  const f=$('state').value;
+  $('sites').innerHTML=S.map((s,i)=>f==='All states'||f===s[0]?`<button class="btn text-left ${i===sel?'on':''}" data-i="${i}" aria-pressed="${i===sel}">${s[1]}<br><small>${s[0]}</small></button>`:'').join('');
+}
+function update(){
+  const s=S[sel],T=+$('load').value,c=calc(T,s);
+  $('sName').textContent=s[1];$('sType').textContent=s[2]+', '+s[0];
+  $('sStock').textContent=n(s[3])+' MT';$('sPpm').textContent=n(s[4])+' ppm';$('sNd').textContent='Neodymium + Cerium: '+s[5]+' ppm';
+  $('sVal').textContent='₹'+n(s[3]*s[4]/1000*.5*1.17*v('rec')/100*v('price')/1e7)+' Crores';
+  $('feed').textContent=s[1]+' ('+s[4]+' ppm)';$('loadV').textContent=n(T)+' t';
+  $('hg').textContent=n(T*.25)+' t';$('reo').textContent=n(c.reo,1)+' kg';$('sand').textContent=n(c.sand)+' t';$('brick').textContent=n(c.bricks)+' units';
+  
+  $('b1').style.width='25%';$('b2').style.width=v('rec')+'%';
+  const cover=Math.min(100,c.rev/c.cost*100);$('b3').style.width=cover+'%';
+  $('sandL').textContent=ash(s)?'M-Sand: not made from fly ash':'M-Sand per day';
+  $('brickL').textContent=ash(s)?'Fly ash eco-bricks per day (market capped)':'Fly ash bricks: not made from overburden';
+  
+  $('rev').textContent=rs(c.rev);$('cost').textContent=rs(c.cost);$('net').textContent=rs(c.net);$('net').style.color=c.net>0?'#047857':'#b42318';
+  $('div').textContent=rs(c.div);
+  $('divNote').textContent=c.net>0?`${s[1]} at ${n(T)} t/day, about ${rs(c.div*300)} a year.`:'No dividend: this scenario runs at a loss at this load.';
+  const shg=['Sakhi Mandal A','Mahila Shakti Samuh B','Jyoti SHG C','Pragati SHG D','Ujala Mahila Samiti E'],share=[.3,.25,.2,.15,.1];
+  $('rows').innerHTML=c.div?shg.map((g,i)=>`<tr class="border-t border-slate-200"><td class="p-2">DS-DEMO-${sel+1}0${i+1}</td><td class="p-2">${s[1]}</td><td class="p-2">${g}</td><td class="p-2">${rs(c.div*share[i])}</td><td class="p-2"><span class="text-emerald-700">✓ Verified Zero-Middleman</span></td></tr>`).join(''):'<tr><td class="p-2" colspan="5">No transfers while net profit is zero or negative.</td></tr>';
+  const yr=c.net*.9*300,capex=v('cx')*1e7*Math.pow(T/1000,.7);
+  $('imp').textContent=n(Math.min(100,c.reo*300/1000*20/4000*100),1)+'%';
+  $('pay').textContent=yr>0&&capex/yr<30?'~'+(capex/yr).toFixed(1)+' years':'Not viable';
+  $('river').textContent=n(c.sand*300)+' t';$('co2').textContent=n(c.bricks*300*.2/1000)+' t';
+}
+function show(t){
+  document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==t);
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+$('sites').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;list();update()}};
+$('state').onchange=()=>{const f=$('state').value;if(f!=='All states')sel=S.findIndex(s=>s[0]===f);list();update()};
+$('go').onclick=()=>show('sim');
+$('load').oninput=update;
+list();update();
+</script>
+</body>
+</html>
